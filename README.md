@@ -1,9 +1,11 @@
-# קהילת רובלוקס ישראל
+# הלובי של רובלוקס ישראל
 
-האתר של שרת ה-Discord: https://mr-rabbit-il.github.io/roblox-israel/
+האתר של חברי השרת: https://mr-rabbit-il.github.io/roblox-israel/
 
-- `index.html` הטקסטים, `style.css` העיצוב, `app.js` המונה החי, ההדגמות והדמות בתלת-ממד.
-- קישור ההזמנה לשרת מופיע ב-`index.html` וב-`app.js` (המשתנה `INVITE`).
-- תאריך סיום ההגרלה נמצא ב-`app.js` (המשתנה `GIVEAWAY_END`).
+מתחברים עם Discord, מחברים חשבון רובלוקס, משיגים badges, מקבלים מטבעות וקונים כרטיסים להגרלות.
 
-קהילת מעריצים. לא קשורה לחברת Roblox ולא לחברת Discord.
+- האתר עצמו סטטי (GitHub Pages). כל הנתונים והחוקים נמצאים בבוט של השרת.
+- `app.js` נבנה מהקבצים שבתיקייה `src`. הלובי נבנה ב-Blender עם תאורה מוכנה (`world.glb`, `light.webp`).
+- הפונטים Fredoka ו-Assistant ברישיון SIL Open Font License.
+
+קהילת מעריצים. לא קשורה לחברת Roblox או לחברת Discord.

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>קהילת רובלוקס ישראל | שרת Discord</title>
+<meta name="description" content="שרת Discord ישראלי לשחקני רובלוקס: מוצאים עם מי לשחק, עושים טריידים בטוחים, משתתפים בהגרלות ומכירים חברים. הכול בעברית.">
+<meta name="theme-color" content="#2f8fe8">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="קהילת רובלוקס ישראל">
+<meta property="og:description" content="מוצאים עם מי לשחק, עושים טריידים בטוחים ומשתתפים בהגרלות. הכול בעברית.">
+<meta property="og:image" content="https://mr-rabbit-il.github.io/roblox-israel/share.jpg">
+<meta property="og:url" content="https://mr-rabbit-il.github.io/roblox-israel/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mr-rabbit-il.github.io/roblox-israel/">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+
+<header class="bar">
+  <a class="brand" href="#top"><img src="logo.webp" alt="" width="44" height="44"><span>רובלוקס ישראל</span></a>
+  <nav aria-label="ניווט באתר">
+    <a href="#play">שותפים</a>
+    <a href="#rooms">החדרים</a>
+    <a href="#giveaway">הגרלה</a>
+    <a href="#levels">רמות</a>
+    <a href="#rules">חוקים</a>
+  </nav>
+  <a class="btn small" href="https://discord.gg/nDcxdFtFM3">הצטרפות</a>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-text">
+    <h1>קהילת<br>רובלוקס<br>ישראל</h1>
+    <p class="lead">שרת Discord בעברית לכל מי שמשחק רובלוקס. מוצאים שותפים, עושים טריידים בלי ליפול בעוקץ, ומשתתפים בהגרלות.</p>
+    <div class="actions">
+      <a class="btn" href="https://discord.gg/nDcxdFtFM3">להצטרף לשרת</a>
+      <p class="live" id="live" hidden><i></i><span><b id="online"></b> מחוברים עכשיו מתוך <b id="members"></b></span></p>
+    </div>
+  </div>
+  <div class="stage" id="stage">
+    <img src="hero.webp" alt="דמות רובלוקס עם מסכת ארנב, כתר זהב וחולצת הוואי כחולה" width="760" height="743">
+  </div>
+  <p class="hint" id="hint" hidden>גוררים כדי לסובב, לוחצים כדי שתקפוץ</p>
+</section>
+
+<section class="play" id="play">
+  <div class="wrap two">
+    <div>
+      <h2>עם מי משחקים היום?</h2>
+      <p>כותבים <code>/play</code> ובוחרים משחק. הבוט מתייג את כל מי שבחר בו, ומי שפנוי לוחץ על כפתור אחד.</p>
+      <p>נסו כאן: בוחרים משחק ולוחצים <b>אני בא/ה</b>.</p>
+      <div class="chips" id="chips" role="group" aria-label="בחירת משחק"></div>
+    </div>
+    <div class="chat" aria-label="הדגמה של הודעה בשרת">
+      <div class="chat-top"><span>#</span> מחפש-שותפים <em>הדגמה</em></div>
+      <div class="msg">
+        <img src="logo.webp" alt="" width="44" height="44">
+        <div>
+          <p class="who">בוט רובלוקס ישראל <span>BOT</span></p>
+          <p class="ping" id="ping" dir="ltr">@🔪 Murder Mystery 2</p>
+          <div class="embed">
+            <h3>🤝 משחקים <bdi id="demo-game" dir="ltr">Murder Mystery 2</bdi></h3>
+            <p><span class="at">@דניאל</span> מחפש שותפים</p>
+            <p id="joined" aria-live="polite"><b>באים (1)</b><br><span class="at">@נועה</span></p>
+          </div>
+          <button class="join" id="join" type="button" aria-pressed="false">🙋 אני בא/ה</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rooms" id="rooms">
+  <div class="wrap">
+    <h2>מה יש בפנים</h2>
+    <div class="discord">
+      <div class="channels" role="tablist" aria-label="חדרים בשרת" id="channels"></div>
+      <div class="view" id="view" role="tabpanel" tabindex="0">
+        <img id="room-img" src="hot.webp" alt="" width="1032" height="483">
+        <div class="view-text"><h3 id="room-name">משחקים-חמים</h3><p id="room-text">עשרת המשחקים הכי משוחקים ברובלוקס ברגע זה, מתעדכן לבד כל 15 דקות.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="give" id="giveaway">
+  <div class="wrap two">
+    <div>
+      <h2 id="give-title">הגרלה על <bdi dir="ltr">100 Robux</bdi></h2>
+      <p id="give-text">נכנסים לשרת, עוברים לחדר ההגרלות ולוחצים <b>השתתפות</b>. ההשתתפות בחינם, והבוט בוחר זוכה אחד.</p>
+      <a class="btn yellow" id="give-btn" href="https://discord.gg/nDcxdFtFM3">להיכנס להגרלה</a>
+    </div>
+    <div class="clock" id="clock" role="timer" aria-label="זמן שנשאר להגרלה">
+      <div><b id="d">0</b><span>ימים</span></div><div><b id="h">0</b><span>שעות</span></div><div><b id="m">0</b><span>דקות</span></div><div><b id="s">0</b><span>שניות</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="levels" id="levels">
+  <div class="wrap">
+    <h2>מנוב לאגדה</h2>
+    <p class="narrow">כל הודעה ודקה בשיחת קול נותנות XP. עולים רמה, מקבלים תפקיד צבעוני ומטבעות לחנות.</p>
+    <ol class="steps">
+      <li style="--c:#2ecc71;--h:1"><b>🐣 נוב</b><span>רמה 5</span></li>
+      <li style="--c:#1abc9c;--h:2"><b>⚡ מתקדם</b><span>רמה 10</span></li>
+      <li style="--c:#9b59b6;--h:3"><b>😎 פרו</b><span>רמה 20</span></li>
+      <li style="--c:#e67e22;--h:4"><b>🔥 מאסטר</b><span>רמה 30</span></li>
+      <li style="--c:#e6007e;--h:5"><b>🐐 אגדה</b><span>רמה 50</span></li>
+    </ol>
+    <div class="shop">
+      <div>
+        <h3>ובחנות קונים צבע לשם</h3>
+        <p>מטבעות מרוויחים מ-4 משימות חדשות בכל יום, ממשחקים קטנים עם הבוט ומהמתנה של <code>/daily</code>.</p>
+      </div>
+      <ul>
+        <li style="--c:#ffd23f">👑 מלך השרת<span>50,000 🪙</span></li>
+        <li style="--c:#35d6ff">💎 יהלום<span>32,500 🪙</span></li>
+        <li style="--c:#ff6b2c">🔥 להבה<span>22,500 🪙</span></li>
+        <li style="--c:#ff5c93">🦄 VIP<span>15,000 🪙</span></li>
+        <li style="--c:#6aa8ff">🌊 גל<span>8,500 🪙</span></li>
+        <li style="--c:#57f287">💰 עשיר<span>5,000 🪙</span></li>
+        <li style="--c:#ff8fd0">✨ ניצוץ<span>2,500 🪙</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="rules" id="rules">
+  <div class="wrap two top">
+    <div>
+      <h2>שומרים על החשבון שלכם</h2>
+      <p>הבוט מוחק קישורים שמתחזים לרובלוקס, וקודי כניסה שמישהו הדביק בטעות. הצוות לעולם לא יבקש סיסמה.</p>
+      <p>רימו אתכם? פותחים טיקט בשרת עם צילומי מסך, והצוות עונה בצ'אט פרטי.</p>
+    </div>
+    <div class="sign">
+      <h3>חוקי הקהילה</h3>
+      <ul>
+        <li><b>כבוד הדדי.</b> בלי קללות, גזענות או הצקות.</li>
+        <li><b>בלי הונאות.</b> מי שמבטיח Robux בחינם מרמה. הגרלות אמיתיות יש רק מהצוות.</li>
+        <li><b>לא קונים ולא מוכרים בכסף אמיתי.</b> טריידים רק בתוך המשחק.</li>
+        <li><b>שומרים על החשבון.</b> לא מוסרים סיסמה, קוד אימות או קובץ Cookie.</li>
+        <li><b>בלי צ'יטים</b> ובלי אקספלויטים.</li>
+        <li><b>בלי ספאם</b> ובלי פרסום שרתים.</li>
+        <li><b>תוכן הולם בלבד,</b> ובלי מידע אישי של אף אחד.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="join-us" id="join-us">
+  <div class="wrap">
+    <h2>נכנסים בשלושה צעדים</h2>
+    <ol class="how">
+      <li><b>לוחצים על הצטרפות</b><span>נפתח Discord. אין חשבון? נרשמים שם בחינם.</span></li>
+      <li><b>מאשרים את החוקים</b><span>כפתור אחד בחדר האימות, וכל השרת נפתח.</span></li>
+      <li><b>בוחרים משחקים</b><span>ומקבלים תיוג כשמישהו מחפש שותפים למשחק שלכם.</span></li>
+    </ol>
+    <a class="btn big" href="https://discord.gg/nDcxdFtFM3">להצטרף לשרת</a>
+    <div class="faq">
+      <details><summary>זה עולה כסף?</summary><p>לא. הכניסה, ההגרלות והתפקידים בחינם. המטבעות בשרת הם נקודות של הבוט, ואי אפשר לקנות אותם בכסף.</p></details>
+      <details><summary>אין לי מיקרופון, אפשר להצטרף?</summary><p>כן. רוב הדברים בשרת הם בצ'אט. שיחות קול הן רק למי שרוצה.</p></details>
+      <details><summary>מאיזה גיל?</summary><p>צריך לעמוד בגיל המינימלי של Discord.</p></details>
+      <details><summary>אני יוצר/ת משחקים. יש לי מה לעשות שם?</summary><p>בפורום העבודות מפרסמים משחק, מחפשים מתכנת או בונה, או מציעים את עצמכם.</p></details>
+      <details><summary>זה שרת רשמי של Roblox?</summary><p>לא. זו קהילת מעריצים, והיא לא קשורה לחברת Roblox.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="logo.webp" alt="" width="56" height="56" loading="lazy">
+  <p>קהילת מעריצים. לא קשורה לחברת Roblox ולא לחברת Discord.</p>
+</footer>
+</body>
+</html>

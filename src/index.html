@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>הלובי של רובלוקס ישראל</title>
+<meta name="description" content="הלובי של חברי השרת: משיגים badges ברובלוקס, מקבלים מטבעות וקונים כרטיסים להגרלות. קהילת מעריצים, לא קשורה לחברת Roblox.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob: https://tr.rbxcdn.com https://cdn.discordapp.com; connect-src 'self' data: blob: %API% https://discord.com/api/v10/invites/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2f8fe8">
+<meta property="og:title" content="הלובי של רובלוקס ישראל">
+<meta property="og:description" content="משימות badge, מטבעות וכרטיסים להגרלות, לחברי השרת.">
+<meta property="og:image" content="https://mr-rabbit-il.github.io/roblox-israel/share.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.png">
+<link rel="preload" href="fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=%V%">
+</head>
+<body data-view="home">
+<div class="stage"><canvas id="world" aria-hidden="true"></canvas><div class="loading" id="loading"><i></i><span>בונים את הלובי</span></div></div>
+
+<header class="hud">
+  <a class="brand" href="#home"><img src="logo.webp" alt="" width="54" height="54"><b>רובלוקס ישראל</b></a>
+  <div class="purse" id="purse"></div>
+</header>
+
+<nav class="tabs" aria-label="תחנות בלובי">
+  <a href="#home" data-to="home"><img src="i-home.webp" alt="" width="56" height="56"><span>בית</span></a>
+  <a href="#missions" data-to="missions"><img src="i-missions.webp" alt="" width="56" height="56"><span>משימות</span></a>
+  <a href="#raffle" data-to="raffle"><img src="i-ticket.webp" alt="" width="56" height="56"><span>הגרלה</span></a>
+  <a href="#shop" data-to="shop"><img src="i-shop.webp" alt="" width="56" height="56"><span>חנות</span></a>
+  <a href="#top" data-to="top"><img src="i-top.webp" alt="" width="56" height="56"><span>אלופים</span></a>
+</nav>
+
+<main class="window" id="window" tabindex="-1">
+  <div class="bar"><h1 id="title">הלובי</h1></div>
+  <div class="well" id="well"><noscript>האתר צריך JavaScript כדי לעבוד.</noscript></div>
+</main>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<script type="module" src="app.js?v=%V%"></script>
+</body>
+</html>
